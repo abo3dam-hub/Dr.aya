@@ -231,3 +231,7 @@ Self-hosted subset fonts in `assets/fonts/` (13 WOFF2 files, `@font-face` at the
 5. Booking: empty submit shows errors; a valid submit shows the summary and a `wa.me/971527850725` link with the right treatment.
 6. FAQs open and close; menu opens and closes; WhatsApp and Instagram links point to the right places.
 7. Sync `freebuff-preview/`, rebuild the zip, redeploy, and confirm the live site and zip URL return 200.
+
+## 12. Copy round (2027-01-01)
+
+Text-only revision from Dr. Aya's real data/Instagram bio (see HANDOVER §16): unified title Aesthetic Doctor · General Practitioner, her tagline «نتائج طبيعية… بدون ما تتغير ملامحك» as hero/philosophy, skin-quality positioning line, reduced credential repetition, separate PRP/glow booking options, absolute og:image. Fee placeholder, real-reviews wording and feminine Arabic address intentionally unchanged; in-person sessions in Jumeirah noted while site booking stays video-first.

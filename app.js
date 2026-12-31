@@ -32,8 +32,8 @@
      ------------------------------------------------------------------------ */
   var T = {
     en: {
-      metaTitle: "Dr. Aya Alsaiem | Aesthetic Doctor & Dermatologist in Dubai",
-      metaDesc: "Dr. Aya Alsaiem is an aesthetic doctor and dermatologist in Dubai with 8 years of experience. Syrian Board in Dermatology, licensed by the Dubai Health Authority (DHA). Book an online video consultation.",
+      metaTitle: "Dr. Aya Alsaiem | Aesthetic Doctor in Dubai",
+      metaDesc: "Dr. Aya Alsaiem is an aesthetic doctor and general practitioner in Dubai with 8 years of experience in aesthetic medicine. Syrian Board in Dermatology and non-surgical cosmetic dermatology, licensed by the Dubai Health Authority (DHA). Book an online video consultation.",
       ogLocale: "en_US",
       whatsappNotSet: "WhatsApp is not set up yet. The clinic number still needs to be added in config.js — please use the booking form for now.",
       socialSoon: "This social media link will be added soon.",
@@ -53,7 +53,7 @@
       },
       labels: { name: "Name", phone: "Phone / WhatsApp", platform: "Platform", date: "Preferred date", time: "Time slot", treatment: "Concern / treatment", message: "Message" },
       times: { morning: "Morning", afternoon: "Afternoon", evening: "Evening", flexible: "Flexible — any time works" },
-      treatments: { consultation: "Skin, dermatology & cosmetic consultation", hairloss: "Hair loss & nail problems", injectables: "Injectables (filler, Botox, collagen stimulators, PRP, glow)", botox: "Botox", fillers: "Dermal fillers — full face or lips", collagen: "Collagen stimulators", fotona: "Skin rejuvenation devices — Fotona", unsure: "Not sure yet — I would like advice" },
+      treatments: { consultation: "Skin, dermatology & cosmetic consultation", hairloss: "Hair loss & nail problems", prp: "Plasma (PRP)", glow: "Skin glow injections", botox: "Botox", fillers: "Dermal fillers — full face or lips", collagen: "Collagen stimulators", fotona: "Skin rejuvenation devices — Fotona", unsure: "Not sure yet — I would like advice" },
       confirmTitle: "Your request is ready",
       confirmText: "Review your details below, then send them to the clinic on WhatsApp. Your appointment is confirmed once the clinic replies.",
       sendWa: "Send details on WhatsApp",
@@ -66,8 +66,8 @@
       emailSubject: "Video consultation request"
     },
     ar: {
-      metaTitle: "د. آية الصايم | طبيبة تجميل وطبيبة جلدية في دبي",
-      metaDesc: "د. آية الصايم طبيبة تجميل وطبيبة جلدية في دبي، لديها 8 سنوات من الخبرة. حاصلة على البورد السوري في الأمراض الجلدية ومرخصة من هيئة صحة دبي. احجزي استشارة مرئية.",
+      metaTitle: "د. آية الصايم | دكتورة تجميل في دبي",
+      metaDesc: "د. آية الصايم دكتورة تجميل وطبيبة عامة في دبي، لديها 8 سنوات من الخبرة في مجال التجميل. حاصلة على البورد السوري في الأمراض الجلدية والتجميل غير الجراحي، ومرخصة من هيئة صحة دبي. احجزي استشارة مرئية.",
       ogLocale: "ar_AE",
       whatsappNotSet: "لم يتم إعداد واتساب بعد. يجب إضافة رقم العيادة في ملف config.js — يرجى استخدام نموذج الحجز مؤقتاً.",
       socialSoon: "سيتم إضافة رابط هذا الحساب قريباً.",
@@ -87,7 +87,7 @@
       },
       labels: { name: "الاسم", phone: "الهاتف / واتساب", platform: "المنصة", date: "التاريخ المفضل", time: "الوقت المفضل", treatment: "المشكلة / العلاج", message: "الرسالة" },
       times: { morning: "صباحاً", afternoon: "بعد الظهر", evening: "مساءً", flexible: "مرن — أي وقت يناسبني" },
-      treatments: { consultation: "استشارة البشرة والجلد والتجميل", hairloss: "مشاكل تساقط الشعر والأظافر", injectables: "الحقن التجميلية (فيلر، بوتوكس، محفزات كولاجين، بلازما، إبر نضارة)", botox: "البوتوكس", fillers: "فيلر — الوجه الكامل أو الشفاه", collagen: "محفزات الكولاجين", fotona: "أجهزة تجديد البشرة — فوتونا", unsure: "لست متأكدة بعد — أحتاج إلى نصيحة" },
+      treatments: { consultation: "استشارة البشرة والجلد والتجميل", hairloss: "مشاكل تساقط الشعر والأظافر", prp: "البلازما (PRP)", glow: "إبر النضارة", botox: "البوتوكس", fillers: "فيلر — الوجه الكامل أو الشفاه", collagen: "محفزات الكولاجين", fotona: "أجهزة تجديد البشرة — فوتونا", unsure: "لست متأكدة بعد — أحتاج إلى نصيحة" },
       confirmTitle: "طلبك جاهز",
       confirmText: "راجعي تفاصيلك أدناه، ثم أرسليها إلى العيادة عبر واتساب. يتم تأكيد موعدك عند رد العيادة.",
       sendWa: "إرسال التفاصيل عبر واتساب",

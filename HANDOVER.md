@@ -434,3 +434,13 @@ This section overrides the earlier Google Fonts and plain-copy build facts above
 - **Autoplay:** gallery and reviews timers run only while their section is in view (IntersectionObserver, threshold 0.15); `will-change` is scoped to active/prev/next slides.
 - **Build (`scripts/build.mjs`, still zero dependencies):** minifies HTML/CSS/JS conservatively (string-aware comment/whitespace removal only), copies every asset and the CSS/JS bundles under content-hashed names with references rewritten, and writes `_headers` giving hashed files `Cache-Control: public, max-age=31536000, immutable`. Source files in the repo root stay readable and unhashed; `npm run dev` still serves them directly. Build prints 98 files.
 - **Hero seal:** the circular English seal text stays English and rotating in the Arabic UI (`lang="en" dir="ltr"` on the seal SVG plus scoped CSS `direction: ltr`); do not remove that isolation.
+
+## 16. Copy round (2027-01-01, owner-approved, text only — no design/CSS/interaction change)
+
+Based on Dr. Aya's real data and Instagram bio, supplied by Ali. Decisions: consultation fee placeholder stays; reviews are genuinely real, so «حقيقية» stays; feminine Arabic address stays; she does offer in-person sessions in Jumeirah, but this site supports online/video booking — copy now says booking here is for video consultations and in-person is available in Jumeirah.
+
+- Unified licensed title everywhere: "Aesthetic Doctor · General Practitioner" / «دكتورة تجميل · طبيبة عامة»; dermatology appears only as board/specialty (Syrian Board in Dermatology and non-surgical cosmetic dermatology). No "dermatologist" title remains.
+- Her tagline is now the hero headline and philosophy quote: «نتائج طبيعية… بدون ما تتغير ملامحك» / "Natural results — without changing your features." The philosophy `<em>ملامحك</em>` emphasis element is preserved exactly. "Skin quality & science-based aesthetics" / «جودة البشرة وتجميل مبني على العلم» is the positioning line (announcement bar, about title, why-choose card, footer).
+- Repetition reduced by rewording only (same element counts): clinic chips, second why-choose marquee group, and about paragraphs now carry distinct benefits/bio text instead of repeating credentials.
+- Booking: umbrella "Injectables" option replaced by separate Plasma (PRP) and Skin glow injections options (app.js treatment labels updated to match); step 2 is "Receive your confirmation" (call details by WhatsApp, works for WhatsApp/Zoom).
+- `og:image`/`twitter:image` are absolute URLs; the build hashes the asset path inside them.
