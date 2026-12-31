@@ -2515,8 +2515,8 @@ html[lang="ar"] .hero-title em { width: auto; padding-bottom: 0.04em; }
   border-radius: 50%;
   pointer-events: none;
 }
-.hero-seal-svg { position: absolute; inset: 9px; width: calc(100% - 18px); height: calc(100% - 18px); animation: sealSpin 28s linear infinite; }
-.hero-seal-svg text { fill: var(--plum-800); font-family: var(--font-body); font-size: 6.3px; font-weight: 700; letter-spacing: 0.82px; }
+.hero-seal-svg { position: absolute; inset: 9px; width: calc(100% - 18px); height: calc(100% - 18px); direction: ltr; animation: sealSpin 28s linear infinite; }
+.hero-seal-svg text { fill: var(--plum-800); font-family: var(--font-body); font-size: 6.3px; font-weight: 700; letter-spacing: 0.82px; direction: ltr; unicode-bidi: isolate; text-anchor: start; }
 .hero-seal-center {
   position: relative;
   display: grid;
