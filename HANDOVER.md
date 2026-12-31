@@ -421,3 +421,16 @@ The table below is generated from the real `dr-aya-code.zip` (55 files, sizes in
 
 **Total: 55 files, 2,321,752 bytes uncompressed.**
 <!-- ZIP_TABLE_END -->
+
+---
+
+## 15. Performance pass (2026-12-31, owner-approved, no design/interaction change)
+
+This section overrides the earlier Google Fonts and plain-copy build facts above.
+
+- **Fonts self-hosted:** 13 subset WOFF2 files in `assets/fonts/` (Manrope 400–700 latin variable; Cormorant Garamond 400–600 + italic 400–500 latin variable; IBM Plex Sans Arabic 400/500/600/700 arabic+latin; El Messiri 500–600 arabic+latin variable), `@font-face` with `font-display: swap` and unicode-ranges at the top of `styles.css`. No Google Fonts links or preconnects remain. SIL OFL 1.1.
+- **Doctor photos:** WebP variants (480/800/1000w) via `<picture>` + `srcset`/`sizes`, original JPGs kept as fallback and for `og:image`.
+- **Gallery:** 204px `thumb-*.webp` variants for the thumbnail strip; stage slides load only the active slide and its neighbours (`data-src` + `ensureSlide()` in `app.js`; first slide of each panel keeps a real `src` for no-JS). Lightbox reads `data-src` when a slide has not loaded yet.
+- **Autoplay:** gallery and reviews timers run only while their section is in view (IntersectionObserver, threshold 0.15); `will-change` is scoped to active/prev/next slides.
+- **Build (`scripts/build.mjs`, still zero dependencies):** minifies HTML/CSS/JS conservatively (string-aware comment/whitespace removal only), copies every asset and the CSS/JS bundles under content-hashed names with references rewritten, and writes `_headers` giving hashed files `Cache-Control: public, max-age=31536000, immutable`. Source files in the repo root stay readable and unhashed; `npm run dev` still serves them directly. Build prints 98 files.
+- **Hero seal:** the circular English seal text stays English and rotating in the Arabic UI (`lang="en" dir="ltr"` on the seal SVG plus scoped CSS `direction: ltr`); do not remove that isolation.

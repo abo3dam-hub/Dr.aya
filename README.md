@@ -218,7 +218,7 @@ Files/dirs not in the zip: `freebuff-preview/`, `.git`, `dr-aya-alsaiem-website.
 
 ## 10. Fonts
 
-Google Fonts in `index.html`: Cormorant Garamond (display, Latin), Manrope (body, Latin), El Messiri (Arabic headings), IBM Plex Sans Arabic (Arabic body). If the network blocks Google Fonts, the CSS falls back to Georgia / system sans / Tahoma.
+Self-hosted subset fonts in `assets/fonts/` (13 WOFF2 files, `@font-face` at the top of `styles.css`): Cormorant Garamond (display, Latin), Manrope (body, Latin), El Messiri (Arabic headings), IBM Plex Sans Arabic (Arabic body) — only the weights/styles/subsets the site uses, no Google Fonts request. CSS fallbacks remain Georgia / system sans / Tahoma.
 
 ---
 

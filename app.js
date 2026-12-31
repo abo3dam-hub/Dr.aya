@@ -529,6 +529,7 @@
     var activeKey = tabs[0].dataset.galleryTab;
     var paused = false;
     var hovered = false;
+    var inView = !("IntersectionObserver" in window);
 
     panels.forEach(function (panel) {
       var key = panel.dataset.galleryPanel;
@@ -555,9 +556,19 @@
       return span ? { en: span.dataset.en || "", ar: span.dataset.ar || "" } : { en: key, ar: key };
     }
 
+    function ensureSlide(st, i) {
+      var slide = st.slides[((i % st.count) + st.count) % st.count];
+      var img = slide ? $("img", slide) : null;
+      if (img && !img.getAttribute("src") && img.dataset.src) img.src = img.dataset.src;
+    }
+
     function mark(key, manual) {
       var st = states[key];
       if (!st) return;
+      /* Load only the visible slide and its neighbours, not the whole panel. */
+      ensureSlide(st, st.index - 1);
+      ensureSlide(st, st.index);
+      ensureSlide(st, st.index + 1);
       st.slides.forEach(function (slide, i) {
         var on = i === st.index;
         slide.classList.toggle("is-active", on);
@@ -584,7 +595,7 @@
 
     function play() {
       stopAll();
-      if (reduceMotion) return;
+      if (reduceMotion || !inView) return;
       var st = states[activeKey];
       if (!st || st.count < 2) return;
       st.timer = window.setInterval(function () {
@@ -606,6 +617,7 @@
       panels.forEach(function (panel) {
         panel.classList.toggle("is-active", panel.dataset.galleryPanel === key);
       });
+      mark(key, false);
       play();
     }
 
@@ -642,7 +654,7 @@
         return st.slides.map(function (slide, i) {
           var img = $("img", slide);
           return {
-            src: img ? img.getAttribute("src") : "",
+            src: img ? (img.getAttribute("src") || img.dataset.src || "") : "",
             en: name.en + " — " + (i + 1) + " / " + st.count,
             ar: name.ar + " — " + (i + 1) + " / " + st.count
           };
@@ -697,6 +709,12 @@
     });
 
     mark(activeKey, false);
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver(function (entries) {
+        inView = entries[0].isIntersecting;
+        if (inView) play(); else stopAll();
+      }, { threshold: 0.15 }).observe(root);
+    }
     play();
   }
 
@@ -740,6 +758,7 @@
     var timer = null;
     var paused = false;
     var hovered = false;
+    var inView = !("IntersectionObserver" in window);
 
     function pad(num) { return (num < 10 ? "0" : "") + num; }
 
@@ -764,7 +783,7 @@
 
     function play() {
       stop();
-      if (reduceMotion || count < 2) return;
+      if (reduceMotion || count < 2 || !inView) return;
       timer = window.setInterval(function () {
         if (paused || hovered || document.hidden || lb.open) return;
         index = (index + 1) % count;
@@ -838,6 +857,12 @@
     });
 
     mark();
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver(function (entries) {
+        inView = entries[0].isIntersecting;
+        if (inView) play(); else stop();
+      }, { threshold: 0.15 }).observe(root);
+    }
     play();
   }
 
