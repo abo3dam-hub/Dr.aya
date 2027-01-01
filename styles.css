@@ -1919,7 +1919,11 @@ html[lang="ar"] .footer-col h3 { font-family: var(--font-arabic); font-size: 0.8
   line-height: 1.8;
 }
 .copyright { color: rgba(248, 237, 224, 0.68); }
-.footer-disclaimer { max-width: 68ch; text-align: end; }
+.footer-credit { display: inline-flex; align-items: center; gap: 0.55rem; letter-spacing: 0.04em; }
+.footer-credit strong { color: var(--gold-light); font-weight: 600; }
+.footer-credit-wa { display: inline-grid; place-items: center; width: 1.55rem; height: 1.55rem; border: 1px solid rgba(229, 201, 154, 0.35); border-radius: 50%; color: var(--gold-light); transition: color 0.25s, border-color 0.25s, transform 0.25s; }
+.footer-credit-wa .icon { width: 0.82rem; height: 0.82rem; }
+.footer-credit-wa:hover { color: #fff; border-color: rgba(229, 201, 154, 0.8); transform: translateY(-1px); }
 
 /* ---------- 19. Floating WhatsApp, toast ---------- */
 .wa-float {
